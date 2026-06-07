@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tejas Sonone — Embedded Engineer, UAV Developer & Electronics Trainer from Amravati, Maharashtra. E&TC graduate 2026.">
+<title>Tejas Sonone — Embedded Engineer & UAV Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ───────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050508;--bg2:#0a0a12;--cyan:#00d4ff;--purple:#a855f7;
+  --orange:#ff6b2b;--white:#f0f0f0;
+  --border:rgba(255,255,255,0.07);--border2:rgba(0,212,255,0.15);
+  --font:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--white);font-family:var(--font);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.2);border-radius:2px}
+::selection{background:rgba(0,212,255,0.2)}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%;height:auto}
+
+/* ─── SCROLL PROGRESS ────────────────────────────── */
+#progress-bar{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:9999;
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--orange));
+  transform-origin:left;transform:scaleX(0);transition:transform 0.1s linear;
+}
+
+/* ─── NAVBAR ─────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 5%;display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.4s;
+}
+nav.scrolled{background:rgba(5,5,8,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,0.08)}
+.nav-logo{font-family:var(--mono);font-weight:700;font-size:1rem;letter-spacing:0.2em;text-transform:uppercase}
+.nav-logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);transition:color 0.2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;padding:8px 18px;border-radius:50px;border:1px solid rgba(0,212,255,0.3);color:var(--cyan);background:rgba(0,212,255,0.06);transition:all 0.3s}
+.nav-cta:hover{background:rgba(0,212,255,0.14);border-color:rgba(0,212,255,0.6)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-hamburger span{width:22px;height:1.5px;background:var(--white);display:block;transition:all 0.3s}
+
+/* ─── HERO ───────────────────────────────────────── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(0,212,255,0.05) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 30% 80%,rgba(168,85,247,0.04) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;pointer-events:none;opacity:0.025;background-image:linear-gradient(rgba(0,212,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,1) 1px,transparent 1px);background-size:80px 80px}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,212,255,0.8);padding:6px 14px;border-radius:50px;margin-bottom:1.5rem;background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.2)}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.hero-name{font-size:clamp(2.8rem,5.5vw,5.5rem);font-weight:700;line-height:1;letter-spacing:-0.03em;color:var(--white);margin-bottom:0.4rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.1s}
+.hero-title{font-size:clamp(1.5rem,2.8vw,2.8rem);font-weight:600;line-height:1.1;letter-spacing:-0.02em;margin-bottom:1.2rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.2s}
+.hero-title .t1{color:var(--orange)}
+.hero-title .t2{color:rgba(255,255,255,0.3);display:block;font-size:0.75em}
+.hero-sub{font-size:0.93rem;line-height:1.75;color:rgba(255,255,255,0.45);max-width:420px;margin-bottom:2rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.3s}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.4s}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:50px;font-family:var(--mono);font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:var(--cyan);color:#050508;border:none;cursor:pointer;transition:all 0.3s}
+.btn-primary:hover{background:#00b8e6;transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:50px;font-family:var(--mono);font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:transparent;color:var(--white);cursor:pointer;border:1px solid rgba(255,255,255,0.2);transition:all 0.3s}
+.btn-outline:hover{border-color:rgba(0,212,255,0.5);color:var(--cyan)}
+.hero-socials{display:flex;gap:14px;align-items:center;opacity:0;animation:fadeUp 0.8s ease forwards 0.5s}
+.social-link{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);color:rgba(255,255,255,0.35);transition:all 0.3s}
+.social-link:hover{border-color:rgba(0,212,255,0.4);color:var(--cyan);background:rgba(0,212,255,0.07)}
+.hero-photo-wrap{position:relative;display:flex;justify-content:center;align-items:flex-end;opacity:0;animation:fadeUp 0.8s ease forwards 0.3s;height:100%;min-height:450px}
+.hero-photo{width:100%;max-width:450px;object-fit:contain;object-position:bottom;position:relative;z-index:1;filter:drop-shadow(0 15px 25px rgba(0,0,0,0.6))}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTIONS SHARED ────────────────────────────── */
+.section{padding:80px 5%}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(0,212,255,0.5);margin-bottom:1rem}
+.section-heading{font-size:clamp(2rem,4.5vw,4.5rem);font-weight:700;letter-spacing:-0.025em;line-height:1;color:var(--white);margin-bottom:1.5rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ─── ABOUT ──────────────────────────────────────── */
+#about{background:var(--bg2);position:relative;overflow:hidden}
+#about::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 80% at 0% 50%,rgba(0,212,255,0.04) 0%,transparent 70%)}
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start}
+.about-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:2rem}
+.chip{padding:7px 14px;border-radius:50px;font-family:var(--mono);font-size:0.62rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;border:1px solid var(--border);color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.02)}
+.chip.cyan{border-color:rgba(0,212,255,0.25);color:rgba(0,212,255,0.7);background:rgba(0,212,255,0.05)}
+.chip.purple{border-color:rgba(168,85,247,0.25);color:rgba(168,85,247,0.7);background:rgba(168,85,247,0.05)}
+.chip.orange{border-color:rgba(255,107,43,0.25);color:rgba(255,107,43,0.7);background:rgba(255,107,43,0.05)}
+.about-paragraphs{display:flex;flex-direction:column;gap:1rem}
+.about-paragraphs p{font-size:0.93rem;line-height:1.8;color:rgba(255,255,255,0.45)}
+.about-paragraphs p.highlight{color:rgba(255,255,255,0.75);font-size:0.96rem;border-left:2px solid rgba(0,212,255,0.3);padding-left:1rem}
+
+/* ─── SKILLS ─────────────────────────────────────── */
+#skills{background:var(--bg);position:relative;overflow:hidden}
+.skills-bg-grid{position:absolute;inset:0;pointer-events:none;opacity:0.02;background-image:linear-gradient(rgba(0,212,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,1) 1px,transparent 1px);background-size:80px 80px}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:3rem}
+.skill-card{padding:22px;border-radius:16px;background:rgba(255,255,255,0.02);border:1px solid var(--border);transition:all 0.4s;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;opacity:0;transition:opacity 0.4s}
+.skill-card:hover{border-color:rgba(0,212,255,0.2);background:rgba(255,255,255,0.035)}
+.skill-card:hover::before{opacity:1;background:linear-gradient(90deg,transparent,var(--c,var(--cyan)),transparent)}
+.skill-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:12px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.15)}
+.skill-card-title{font-size:0.82rem;font-weight:600;color:var(--white);margin-bottom:10px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px}
+.skill-tag{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.06em;padding:3px 9px;border-radius:50px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:rgba(255,255,255,0.4)}
+
+/* ─── PROJECTS ───────────────────────────────────── */
+#projects{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)}
+.all-projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:3rem;align-items:start}
+.project-card{border-radius:16px;overflow:hidden;background:rgba(255,255,255,0.02);border:1px solid var(--border);transition:all 0.4s;display:flex;flex-direction:column}
+.project-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,0.2)}
+.project-img-box{width:100%;aspect-ratio:1/1;background:#0a0a12;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.project-img-box img{width:100%;height:100%;object-fit:contain;display:block;padding:8px;transition:transform 0.5s ease}
+.project-card:hover .project-img-box img{transform:scale(1.04)}
+.project-img-box .img-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.18}
+.project-img-box .img-fallback svg{width:48px;height:48px}
+.project-img2{width:100%;height:54px;overflow:hidden;border-top:1px solid var(--border)}
+.project-img2 img{width:100%;height:100%;object-fit:contain;background:#0a0a12;padding:4px}
+.project-card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.project-category{font-family:var(--mono);font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:5px}
+.project-title{font-size:0.92rem;font-weight:700;color:var(--white);margin-bottom:7px;line-height:1.3}
+.project-desc{font-size:0.76rem;line-height:1.65;color:rgba(255,255,255,0.42);margin-bottom:10px;flex:1}
+.project-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.project-tag{font-family:var(--mono);font-size:0.54rem;letter-spacing:0.04em;padding:2px 7px;border-radius:50px;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:rgba(255,255,255,0.35)}
+.project-highlights{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.project-highlight{font-size:0.7rem;color:rgba(255,255,255,0.35);display:flex;align-items:flex-start;gap:7px;line-height:1.5}
+.project-highlight::before{content:'';width:4px;height:4px;border-radius:50%;background:rgba(0,212,255,0.4);flex-shrink:0;margin-top:6px}
+.project-link{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-family:var(--mono);font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(0,212,255,0.7);border:1px solid rgba(0,212,255,0.2);padding:4px 11px;border-radius:50px;background:rgba(0,212,255,0.05);transition:all 0.3s;align-self:flex-start}
+.project-link:hover{background:rgba(0,212,255,0.12);border-color:rgba(0,212,255,0.4);color:var(--cyan)}
+.project-link svg{width:10px;height:10px}
+.project-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+
+/* ─── FREELANCE ──────────────────────────────────── */
+#freelance{background:var(--bg2);padding:60px 5%}
+.freelance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:2rem}
+.freelance-item{padding:14px 18px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid var(--border);display:flex;align-items:center;gap:10px;transition:all 0.3s}
+.freelance-item:hover{border-color:rgba(245,158,11,0.25);background:rgba(245,158,11,0.03)}
+.freelance-dot{width:6px;height:6px;border-radius:50%;background:rgba(245,158,11,0.6);flex-shrink:0}
+.freelance-item span{font-size:0.78rem;color:rgba(255,255,255,0.45)}
+
+/* ─── EXPERIENCE ─────────────────────────────────── */
+#experience{background:var(--bg2)}
+.experience-timeline{margin-top:3rem;display:flex;flex-direction:column;gap:12px}
+.exp-item{padding:26px 26px 26px 50px;border-radius:16px;background:rgba(255,255,255,0.02);border:1px solid var(--border);position:relative;transition:all 0.4s}
+.exp-item::before{content:'';position:absolute;left:20px;top:30px;width:10px;height:10px;border-radius:50%}
+.exp-item.cyan::before{background:var(--cyan);box-shadow:0 0 12px rgba(0,212,255,0.5)}
+.exp-item.purple::before{background:var(--purple);box-shadow:0 0 12px rgba(168,85,247,0.5)}
+.exp-item:hover{background:rgba(255,255,255,0.035);border-color:rgba(0,212,255,0.15)}
+.exp-badge{display:inline-block;font-family:var(--mono);font-size:0.56rem;letter-spacing:0.14em;text-transform:uppercase;padding:3px 10px;border-radius:50px;margin-bottom:8px}
+.exp-badge.cyan{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.exp-badge.purple{background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);color:var(--purple)}
+.exp-role{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:2px}
+.exp-company{font-size:0.88rem;font-weight:500;margin-bottom:6px}
+.exp-company.cyan{color:rgba(0,212,255,0.7)}
+.exp-company.purple{color:rgba(168,85,247,0.7)}
+.exp-period{font-family:var(--mono);font-size:0.62rem;color:rgba(255,255,255,0.25);margin-bottom:10px}
+.exp-desc{font-size:0.81rem;line-height:1.7;color:rgba(255,255,255,0.45);margin-bottom:12px}
+.exp-highlights{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.exp-highlight{display:flex;align-items:center;gap:7px;font-size:0.76rem;color:rgba(255,255,255,0.4)}
+.exp-highlight::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0;background:rgba(0,212,255,0.4)}
+
+/* ─── VIDEO SECTION ──────────────────────────────── */
+#videos{background:var(--bg);padding:80px 5%}
+.video-intro{margin-bottom:3rem}
+.video-reel{display:flex;gap:20px;justify-content:center;align-items:flex-start;max-width:1000px;margin:0 auto}
+.video-card{flex:1;max-width:290px;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,0.08);position:relative;aspect-ratio:9/16;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer}
+.video-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,0.7)}
+.vc-frame{position:absolute;top:-52px;left:0;right:0;bottom:-220px;overflow:hidden;background:#000;pointer-events:none}
+.vc-frame.active{pointer-events:all}
+.vc-frame iframe{width:100%;height:100%;border:none;display:block;background:#000}
+.vc-cover{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity 0.3s}
+.vc-cover:hover{background:rgba(0,0,0,0.55)}
+.vc-cover.gone{opacity:0;pointer-events:none}
+.vc-play-btn{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:all 0.25s}
+.vc-cover:hover .vc-play-btn{background:rgba(255,255,255,0.28);border-color:rgba(255,255,255,0.85);transform:scale(1.08)}
+.vc-play-btn svg{width:22px;height:22px;fill:white;margin-left:4px}
+.vc-label{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);pointer-events:none;z-index:11}
+.vc-cover.gone~.vc-label{opacity:0;transition:opacity 0.3s}
+
+/* ─── CONTENT CREATOR ────────────────────────────── */
+#creator{background:var(--bg2);padding:80px 5%}
+.creator-heading{font-size:clamp(2rem,4.5vw,4.5rem);font-weight:700;letter-spacing:-0.025em;line-height:1;color:var(--white)}
+.creator-heading .orange{background:linear-gradient(135deg,#ff4444 0%,#ff8800 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.creator-meta{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1.5rem;margin-bottom:1.5rem}
+.creator-meta-item p:first-child{font-family:var(--mono);font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:3px}
+.creator-meta-item p:last-child{font-size:0.86rem;font-weight:600;color:var(--white)}
+.creator-desc{font-size:0.91rem;line-height:1.75;color:rgba(255,255,255,0.4);max-width:550px}
+.creator-cta{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:50px;font-family:var(--mono);font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;margin-top:1.8rem;background:linear-gradient(135deg,rgba(255,0,0,0.15),rgba(255,80,0,0.1));border:1px solid rgba(255,60,60,0.35);color:#ff6060}
+.creator-cta:hover{background:linear-gradient(135deg,rgba(255,0,0,0.25),rgba(255,80,0,0.18));border-color:rgba(255,60,60,0.6)}
+.creator-cta svg{width:16px;height:16px;fill:#ff6060}
+
+/* ─── WORKSHOPS ──────────────────────────────────── */
+#workshops{background:var(--bg);padding:80px 5%}
+.workshops-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:3rem}
+.workshop-card{border-radius:16px;overflow:hidden;background:rgba(255,255,255,0.02);border:1px solid var(--border);transition:all 0.4s;display:flex;flex-direction:column}
+.workshop-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,0.2)}
+.workshop-img-box{width:100%;aspect-ratio:16/9;background:#0a0a12;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.workshop-img-box img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.workshop-card:hover .workshop-img-box img{transform:scale(1.05)}
+.wimg-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.workshop-card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.workshop-category{font-family:var(--mono);font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:5px;color:rgba(0,212,255,0.55)}
+.workshop-title{font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.3}
+.workshop-desc{font-size:0.74rem;line-height:1.6;color:rgba(255,255,255,0.38);margin-bottom:10px;flex:1}
+.workshop-meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.workshop-meta span{font-family:var(--mono);font-size:0.52rem;letter-spacing:0.06em;padding:3px 8px;border-radius:50px;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:rgba(255,255,255,0.35)}
+.workshop-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.btn-cert{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:0.56rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,200,60,0.8);border:1px solid rgba(255,200,60,0.25);padding:4px 11px;border-radius:50px;background:rgba(255,200,60,0.06);transition:all 0.3s}
+.btn-cert:hover{background:rgba(255,200,60,0.12);border-color:rgba(255,200,60,0.5);color:rgba(255,200,60,1)}
+.btn-cert svg{width:10px;height:10px;stroke:currentColor;fill:none}
+
+/* ─── GALLERY ────────────────────────────────────── */
+#gallery{background:var(--bg2);padding:80px 5%}
+.gallery-filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:2rem;margin-bottom:1rem}
+.gallery-filter{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:6px 15px;border-radius:50px;cursor:pointer;transition:all 0.25s;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:rgba(255,255,255,0.4)}
+.gallery-filter:hover,.gallery-filter.active{background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.3);color:var(--cyan)}
+
+/* ── Gallery categories: each category is a section ── */
+.gallery-category{margin-top:2rem}
+.gallery-cat-label{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:10px;padding-left:2px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery-item{border-radius:10px;overflow:hidden;background:#0a0a12;border:1px solid var(--border);aspect-ratio:1/1;position:relative;cursor:pointer}
+.gallery-item img,.gallery-item video{width:100%;height:100%;object-fit:cover;transition:transform 0.5s,filter 0.3s;filter:brightness(0.82);display:block}
+.gallery-item:hover img,.gallery-item:hover video{transform:scale(1.06);filter:brightness(1)}
+.gi-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background 0.3s;display:flex;align-items:center;justify-content:center}
+.gallery-item:hover .gi-overlay{background:rgba(0,0,0,0.35)}
+.gi-zoom{opacity:0;transform:scale(0.7);transition:all 0.25s;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.gallery-item:hover .gi-zoom{opacity:1;transform:scale(1)}
+.gi-zoom svg{width:16px;height:16px;stroke:white;fill:none}
+.gi-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-family:var(--mono);font-size:0.58rem;color:rgba(255,255,255,0.2);letter-spacing:0.08em;text-transform:uppercase;text-align:center;padding:12px}
+.gi-placeholder span{font-size:1.5rem}
+/* video item indicator */
+.gi-video-badge{position:absolute;top:8px;left:8px;z-index:2;font-family:var(--mono);font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;border-radius:50px;background:rgba(0,0,0,0.6);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15)}
+
+/* ─── LIGHTBOX ───────────────────────────────────── */
+#lightbox{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.93);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center}
+#lightbox.open{display:flex}
+.lb-img{max-width:90vw;max-height:85vh;border-radius:10px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,0.8)}
+.lb-video{max-width:90vw;max-height:85vh;border-radius:10px;outline:none;background:#000}
+.lb-close{position:absolute;top:20px;right:24px;width:40px;height:40px;border-radius:50%;cursor:pointer;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.lb-close:hover{background:rgba(255,255,255,0.2)}
+.lb-close svg{width:18px;height:18px;stroke:white;fill:none}
+.lb-caption{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);white-space:nowrap}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;cursor:pointer;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.lb-nav:hover{background:rgba(255,255,255,0.18)}
+.lb-nav svg{width:18px;height:18px;stroke:white;fill:none}
+#lb-prev{left:20px}
+#lb-next{right:20px}
+
+/* ─── CONTACT ────────────────────────────────────── */
+#contact{background:var(--bg);padding:80px 5%;position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80vw;height:50vh;pointer-events:none;background:radial-gradient(ellipse at bottom,rgba(0,212,255,0.06) 0%,rgba(168,85,247,0.04) 40%,transparent 70%)}
+.contact-heading{font-size:clamp(2.2rem,5vw,5.5rem);font-weight:700;letter-spacing:-0.03em;line-height:0.95;color:var(--white);margin-bottom:3rem}
+.contact-heading .g1{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.contact-heading .g2{color:rgba(255,255,255,0.15)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.contact-desc{font-size:0.91rem;line-height:1.75;color:rgba(255,255,255,0.4);max-width:380px;margin-bottom:2rem}
+.contact-email{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:50px;font-family:var(--mono);font-size:0.72rem;font-weight:600;letter-spacing:0.07em;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);color:var(--cyan);transition:all 0.3s}
+.contact-email:hover{background:rgba(0,212,255,0.14);border-color:rgba(0,212,255,0.5)}
+.contact-email svg{width:16px;height:16px;stroke:var(--cyan);fill:none;flex-shrink:0}
+.contact-socials-label{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:12px}
+.contact-socials{display:flex;flex-direction:column;gap:8px}
+.contact-social{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-radius:12px;font-family:var(--mono);font-size:0.72rem;color:rgba(255,255,255,0.45);border:1px solid var(--border);background:rgba(255,255,255,0.02);transition:all 0.3s}
+.contact-social:hover{background:rgba(0,212,255,0.05);border-color:rgba(0,212,255,0.2);color:rgba(255,255,255,0.8)}
+.contact-social svg{width:12px;height:12px;stroke:currentColor;fill:none;opacity:0.4}
+
+/* ─── FOOTER ─────────────────────────────────────── */
+footer{padding:20px 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg);flex-wrap:wrap;gap:12px}
+footer p{font-family:var(--mono);font-size:0.62rem;color:rgba(255,255,255,0.18)}
+footer p span{color:rgba(0,212,255,0.35)}
+
+/* ─── MOBILE ─────────────────────────────────────── */
+@media(max-width:900px){
+  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-photo-wrap{order:-1;margin-bottom:2rem;min-height:320px}
+  .hero-btns,.hero-socials{justify-content:center}
+  .hero-sub{margin:0 auto 2rem;text-align:left}
+  .about-grid{gap:2.5rem}
+  .skills-grid,.all-projects-grid{grid-template-columns:repeat(2,1fr)}
+  .freelance-grid,.workshops-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{gap:2.5rem}
+  .exp-highlights{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+}
+@media(max-width:600px){
+  .skills-grid,.all-projects-grid,.freelance-grid,.workshops-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .video-reel{flex-direction:column;align-items:center}
+  .video-card{max-width:280px;width:100%}
+  .hero-photo-wrap{margin-bottom:0;min-height:260px}
+  .section{padding:60px 5%}
+}
+
+/* ─── MOBILE MENU ────────────────────────────────── */
+.mobile-menu{position:fixed;top:0;right:-100%;width:260px;height:100vh;z-index:200;background:rgba(5,5,8,0.98);backdrop-filter:blur(20px);border-left:1px solid var(--border2);padding:80px 32px 32px;transition:right 0.3s ease;display:flex;flex-direction:column;gap:22px}
+.mobile-menu.open{right:0}
+.mobile-menu a{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55);transition:color 0.2s}
+.mobile-menu a:hover{color:var(--cyan)}
+.mobile-menu-close{position:absolute;top:20px;right:20px;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--border);border-radius:50%;border:none}
+.mobile-menu-close svg{width:14px;height:14px;stroke:white;fill:none}
+.overlay-dim{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:150;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.overlay-dim.active{opacity:1;pointer-events:all}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div class="overlay-dim" id="overlay-dim" onclick="closeMenu()"></div>
+
+<!-- ─── MOBILE MENU ──────────────────────────────── -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" onclick="closeMenu()">
+    <svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#videos" onclick="closeMenu()">Videos</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#workshops" onclick="closeMenu()">Workshops</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- ─── NAVBAR ───────────────────────────────────── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Tejas<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#workshops">Workshops</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <div class="nav-hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">E&amp;TC 2022–2026 · Amravati</div>
+      <h1 class="hero-name">Tejas Sonone</h1>
+      <h2 class="hero-title">
+        <span class="t1">Embedded Engineer.</span>
+        <span class="t2">UAV Developer. Trainer.</span>
+      </h2>
+      <p class="hero-sub">Fresh E&amp;TC graduate (2022–2026) with hands-on experience in drone assembly, flight controller configuration, embedded systems, and IoT development. Based in Amravati, Maharashtra.</p>
+      <div class="hero-btns">
+        <a href="resume.pdf" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          View CV
+        </a>
+        <a href="https://github.com/itsswagmedia1" target="_blank" rel="noopener" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://www.youtube.com/@tejas_sonone" target="_blank" rel="noopener" class="social-link" title="YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 17" fill="currentColor"><path d="M23.498 2.641a3.016 3.016 0 0 0-2.122-2.136C19.505 0 12 0 12 0S4.495 0 2.622.505A3.017 3.017 0 0 0 .502 2.641C0 4.524 0 8.455 0 8.455s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136C4.495 17 12 17 12 17s7.505 0 9.377-.595a3.015 3.015 0 0 0 2.122-2.136C24 12.385 24 8.455 24 8.455s0-3.931-.502-5.814zM9.545 12.023V4.886l6.273 3.568-6.273 3.569z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/tejas-sonone-patil-a093561a6/" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://www.instagram.com/tejas_sononepatil/" target="_blank" rel="noopener" class="social-link" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://x.com/tejas__sonone" target="_blank" rel="noopener" class="social-link" title="X / Twitter">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.739l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://github.com/itsswagmedia1" target="_blank" rel="noopener" class="social-link" title="GitHub">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img src="photo.png" alt="Tejas Sonone" class="hero-photo" width="450" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────── -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="about-grid reveal">
+      <div class="about-left">
+        <p class="section-label">Profile</p>
+        <h2 class="section-heading" style="font-size:clamp(2rem,4vw,4rem)">About<br>Me.</h2>
+        <div class="about-chips">
+          <span class="chip cyan">🚁 UAV Dev</span>
+          <span class="chip purple">⚡ Embedded</span>
+          <span class="chip orange">📡 IoT</span>
+          <span class="chip cyan">🤖 Robotics</span>
+          <span class="chip">🎥 Creator</span>
+          <span class="chip purple">🎓 E&amp;TC 2026</span>
+        </div>
+      </div>
+      <div class="about-paragraphs">
+        <p>I am Tejas Sonone, a fresh Electronics &amp; Telecommunication Engineering graduate (batch 2022–2026) from Prof. Ram Meghe College of Engineering, Amravati.</p>
+        <p>I work as a <strong style="color:rgba(0,212,255,0.8)">Project Development Intern &amp; Drone Developer at MDB Electrosoft</strong>, handling UAV assembly, flight controller configuration (Pixhawk, KK2.1.5, SpeedyBee), PID tuning, and real-world flight testing across VTOL and multirotor platforms.</p>
+        <p>I also serve as an <strong style="color:rgba(168,85,247,0.8)">Electronics &amp; IoT Trainer</strong> under the Government of India's Atal Tinkering Lab programme — conducting hands-on workshops and training 200+ students in embedded systems, robotics, and drone development.</p>
+        <p class="highlight">Actively looking for opportunities in embedded electronics, drone development, and UAV engineering — open to roles where I can work on real hardware and contribute to meaningful systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ────────────────────────────────────── -->
+<section id="skills" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Technical Skills</p>
+      <h2 class="section-heading">Skills</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.93rem;max-width:500px">Hardware meets software — this is my working toolkit.</p>
+    </div>
+    <div class="skills-bg-grid"></div>
+    <div class="skills-grid reveal" style="transition-delay:0.1s">
+      <div class="skill-card" style="--c:var(--cyan)">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-card-title">Embedded Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Arduino</span><span class="skill-tag">ESP32</span><span class="skill-tag">ESP8266</span><span class="skill-tag">Raspberry Pi</span><span class="skill-tag">ATmega328</span><span class="skill-tag">Embedded C</span>
+        </div>
+      </div>
+      <div class="skill-card" style="--c:var(--orange)">
+        <div class="skill-icon" style="background:rgba(255,107,43,0.1);border-color:rgba(255,107,43,0.2)">🛸</div>
+        <div class="skill-card-title">Drone &amp; UAV</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ArduPilot</span><span class="skill-tag">PX4</span><span class="skill-tag">Betaflight</span><span class="skill-tag">Pixhawk</span><span class="skill-tag">KK2.1.5</span><span class="skill-tag">SpeedyBee F405/F7</span>
+        </div>
+      </div>
+      <div class="skill-card" style="--c:var(--purple)">
+        <div class="skill-icon" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.2)">🤖</div>
+        <div class="skill-card-title">AI &amp; Computer Vision</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">OpenCV</span><span class="skill-tag">TensorFlow Lite</span><span class="skill-tag">MediaPipe</span><span class="skill-tag">Random Forest</span><span class="skill-tag">Streamlit</span>
+        </div>
+      </div>
+      <div class="skill-card" style="--c:#10b981">
+        <div class="skill-icon" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.2)">📡</div>
+        <div class="skill-card-title">IoT &amp; Connectivity</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Firebase</span><span class="skill-tag">MQTT</span><span class="skill-tag">Wi-Fi</span><span class="skill-tag">Bluetooth</span><span class="skill-tag">ESP-IDF</span><span class="skill-tag">Blynk IoT</span>
+        </div>
+      </div>
+      <div class="skill-card" style="--c:#f59e0b">
+        <div class="skill-icon" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.2)">💻</div>
+        <div class="skill-card-title">Programming</div>
+        <div class="skill-tags">
+          <span class="skill-tag">C / C++</span><span class="skill-tag">Python</span><span class="skill-tag">React</span><span class="skill-tag">Arduino IDE</span><span class="skill-tag">Mission Planner</span>
+        </div>
+      </div>
+      <div class="skill-card" style="--c:#94a3b8">
+        <div class="skill-icon" style="background:rgba(148,163,184,0.1);border-color:rgba(148,163,184,0.2)">🔧</div>
+        <div class="skill-card-title">Hardware</div>
+        <div class="skill-tags">
+          <span class="skill-tag">BLDC Motors</span><span class="skill-tag">ESCs</span><span class="skill-tag">LiPo Batteries</span><span class="skill-tag">GPS Modules</span><span class="skill-tag">IMU Sensors</span><span class="skill-tag">ESP32-CAM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ──────────────────────────────────── -->
+<section id="projects" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-heading">Projects</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.93rem;max-width:500px;margin-top:0.5rem">Key projects built during internship, college, and independent development.</p>
+    </div>
+    <div class="all-projects-grid reveal" style="transition-delay:0.1s">
+
+      <!-- PROJECT 1 ─ Smart Energy Theft Detection -->
+      <div class="project-card">
+        <div class="project-img-box" style="background:#070712">
+          <img src="smartmeter.jpeg" alt="Smart Energy Theft Detection System" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="img-fallback" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-category" style="color:rgba(0,212,255,0.6)">AI / ML · Final Year Project</div>
+          <div class="project-title">Smart Energy Theft Detection System</div>
+          <div class="project-desc">ESP32-based electricity monitoring using ACS712 current and ZMPT101B voltage sensors. Random Forest ML model classifies normal vs. theft patterns in real-time. Data streams to Firebase via Wi-Fi and is visualised on a Streamlit dashboard with anomaly alerts.</div>
+          <div class="project-tags">
+            <span class="project-tag">ESP32</span><span class="project-tag">ACS712</span><span class="project-tag">Firebase</span><span class="project-tag">Random Forest</span><span class="project-tag">Python</span><span class="project-tag">Streamlit</span>
+          </div>
+          <div class="project-highlights">
+            <div class="project-highlight">Real-time RMS voltage &amp; current measurement</div>
+            <div class="project-highlight">ML-based theft vs. normal classification</div>
+            <div class="project-highlight">Firebase cloud + Streamlit dashboard</div>
+          </div>
+          <div class="project-btns">
+            <a href="https://github.com/itsswagmedia1/Electricity-Theft-Detection" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#gallery" class="project-link" style="color:rgba(168,85,247,0.7);border-color:rgba(168,85,247,0.2);background:rgba(168,85,247,0.05)" onclick="filterGallery('projects',null)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 ─ KK2.1.5 Quadcopter -->
+      <div class="project-card">
+        <div class="project-img-box" style="background:#080810">
+          <img src="drone.jpeg" alt="KK2.1.5 Quadcopter Drone" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="img-fallback" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-category" style="color:rgba(255,107,43,0.6)">UAV / Drone Hardware</div>
+          <div class="project-title">KK2.1.5 Quadcopter Drone</div>
+          <div class="project-desc">X-configuration quadcopter on F450 frame. KK2.1.5 flight controller with onboard gyro and accelerometer for real-time stabilisation. Full assembly, ESC calibration, PID tuning, FlySky FS-i6 setup, and multi-session outdoor flight testing.</div>
+          <div class="project-tags">
+            <span class="project-tag">KK2.1.5 FC</span><span class="project-tag">F450 Frame</span><span class="project-tag">BLDC 1000KV</span><span class="project-tag">30A ESC</span><span class="project-tag">PID Tuning</span><span class="project-tag">FlySky FS-i6</span>
+          </div>
+          <div class="project-highlights">
+            <div class="project-highlight">ESC calibration &amp; PID tuning for stable hover</div>
+            <div class="project-highlight">Real-time gyro+accel stabilisation</div>
+            <div class="project-highlight">Multi-session outdoor flight testing</div>
+          </div>
+          <div class="project-btns">
+            <a href="https://github.com/itsswagmedia1/KK2-Drone" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#gallery" class="project-link" style="color:rgba(168,85,247,0.7);border-color:rgba(168,85,247,0.2);background:rgba(168,85,247,0.05)" onclick="filterGallery('drones',null)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 ─ ESP32 Mini Drone -->
+      <div class="project-card">
+        <div class="project-img-box" style="background:#08070f">
+          <img src="esp32frame.jpeg" alt="ESP32 Wi-Fi Mini Drone" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="img-fallback" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+        </div>
+        <div class="project-img2">
+          <img src="esp32.jpeg" alt="ESP32 PCB" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
+        <div class="project-card-body">
+          <div class="project-category" style="color:rgba(168,85,247,0.6)">Embedded / UAV</div>
+          <div class="project-title">ESP32 Wi-Fi Controlled Mini Drone</div>
+          <div class="project-desc">Compact PCB-based mini drone using ESP32 as flight controller. MPU6050 IMU handles real-time stabilisation. MOSFET motor drivers control coreless motors operated via smartphone Wi-Fi. Custom PCB integrates power management, LiPo charging, and motor drivers.</div>
+          <div class="project-tags">
+            <span class="project-tag">ESP32</span><span class="project-tag">MPU6050</span><span class="project-tag">MOSFET Drivers</span><span class="project-tag">PCB Design</span><span class="project-tag">ESP-IDF</span><span class="project-tag">Wi-Fi</span>
+          </div>
+          <div class="project-highlights">
+            <div class="project-highlight">Smartphone Wi-Fi control interface</div>
+            <div class="project-highlight">IMU sensor fusion for stabilisation</div>
+            <div class="project-highlight">Custom PCB with integrated power &amp; drivers</div>
+          </div>
+          <div class="project-btns">
+            <a href="https://github.com/itsswagmedia1" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#gallery" class="project-link" style="color:rgba(168,85,247,0.7);border-color:rgba(168,85,247,0.2);background:rgba(168,85,247,0.05)" onclick="filterGallery('drones',null)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 4 ─ Smart Attendance -->
+      <div class="project-card">
+        <div class="project-img-box" style="background:#060c0a">
+          <!-- ADD IMAGE: attendance.jpeg — place in same folder as index.html -->
+          <img src="attendance.png" alt="Smart Attendance System" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="img-fallback" style="display:flex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.2" style="width:48px;height:48px"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+          </div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-category" style="color:rgba(16,185,129,0.6)">AI / Computer Vision</div>
+          <div class="project-title">Smart Attendance System</div>
+          <div class="project-desc">Automated face-recognition attendance using ESP32-CAM and Python OpenCV. Identifies registered faces in real time and logs attendance with timestamps to Excel — eliminating manual roll calls entirely.</div>
+          <div class="project-tags">
+            <span class="project-tag">ESP32-CAM</span><span class="project-tag">OpenCV</span><span class="project-tag">Python</span><span class="project-tag">Face Recognition</span><span class="project-tag">Excel Logging</span>
+          </div>
+          <div class="project-highlights">
+            <div class="project-highlight">Real-time face detection &amp; recognition</div>
+            <div class="project-highlight">Auto Excel logging with timestamps</div>
+            <div class="project-highlight">ESP32-CAM wireless capture</div>
+          </div>
+          <div class="project-btns">
+            <a href="https://github.com/itsswagmedia1/Smart-Attendance" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/posts/tejas-sonone-patil-a093561a6_python-computervision-ai-ugcPost-7434239937811513344-KWX-/" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="10" height="10"><path d="M4 16L16 4M16 4H7M16 4V13"/></svg>
+              Demo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 5 ─ Smart Helmet -->
+      <div class="project-card">
+        <div class="project-img-box" style="background:#0c0808">
+          <!-- ADD IMAGE: helmet.jpeg — place in same folder as index.html -->
+          <img src="helmet.jpeg" alt="Smart Accident Detection Helmet" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="img-fallback" style="display:flex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="1.2" style="width:48px;height:48px"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="3"/></svg>
+          </div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-category" style="color:rgba(244,63,94,0.7)">Embedded / IoT Safety</div>
+          <div class="project-title">Smart Accident Detection Helmet</div>
+          <div class="project-desc">ESP32-based smart helmet that detects accidents via MPU6050 gyroscope and an alcohol sensor for drunk-riding detection. Sends real-time alerts via Blynk IoT and email, while streaming live GPS location through a tracker app for emergency response.</div>
+          <div class="project-tags">
+            <span class="project-tag">ESP32</span><span class="project-tag">MPU6050</span><span class="project-tag">Alcohol Sensor</span><span class="project-tag">GPS</span><span class="project-tag">Blynk IoT</span><span class="project-tag">Email Alert</span>
+          </div>
+          <div class="project-highlights">
+            <div class="project-highlight">Impact detection via gyroscope sensor fusion</div>
+            <div class="project-highlight">Alcohol detection — safety interlock</div>
+            <div class="project-highlight">Live GPS + instant email &amp; Blynk alerts</div>
+          </div>
+          <div class="project-btns">
+            <a href="https://github.com/itsswagmedia1/Smart-Accident-Detection-Helmet" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#gallery" class="project-link" style="color:rgba(168,85,247,0.7);border-color:rgba(168,85,247,0.2);background:rgba(168,85,247,0.05)" onclick="filterGallery('others',null)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 6 ─ Property Listing Website -->
+      <div class="project-card">
+        <div class="project-img-box" style="background:#060a0c">
+          <!-- ADD IMAGE: property.jpeg — place in same folder as index.html -->
+          <img src="property.png" alt="Property Listing Website" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="img-fallback" style="display:flex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.2" style="width:48px;height:48px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-category" style="color:rgba(56,189,248,0.7)">Full Stack · Web Development</div>
+          <div class="project-title">Property Listing Website</div>
+          <div class="project-desc">End-to-end property listing platform built with React, HTML, and CSS on the frontend and MongoDB as the database. Features dynamic search, property detail pages, listing management, and fully responsive UI across all devices.</div>
+          <div class="project-tags">
+            <span class="project-tag">React</span><span class="project-tag">MongoDB</span><span class="project-tag">HTML / CSS</span><span class="project-tag">REST API</span><span class="project-tag">Responsive UI</span>
+          </div>
+          <div class="project-highlights">
+            <div class="project-highlight">Full-stack React + MongoDB architecture</div>
+            <div class="project-highlight">Dynamic property search &amp; filtering</div>
+            <div class="project-highlight">Responsive design across all devices</div>
+          </div>
+          <div class="project-btns">
+            <a href="https://github.com/itsswagmedia1/RealState" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FREELANCE ─────────────────────────────────── -->
+<section id="freelance">
+  <div class="section-inner" style="padding:60px 0">
+    <div class="reveal">
+      <p class="section-label">Additional Work</p>
+      <h2 style="font-size:clamp(1.3rem,2.8vw,1.9rem);font-weight:700;color:var(--white);letter-spacing:-0.02em;margin-bottom:0.5rem">Freelance Embedded Projects</h2>
+      <p style="font-size:0.83rem;color:rgba(255,255,255,0.35);max-width:560px">Designed and built custom embedded systems for final-year students and independent clients.</p>
+    </div>
+    <div class="freelance-grid reveal" style="transition-delay:0.1s">
+      <div class="freelance-item"><div class="freelance-dot"></div><span>Smart Parking System</span></div>
+      <div class="freelance-item"><div class="freelance-dot"></div><span>Accident Detection Helmet</span></div>
+      <div class="freelance-item"><div class="freelance-dot"></div><span>GPS Tracking Band</span></div>
+      <div class="freelance-item"><div class="freelance-dot"></div><span>Fitness Tracker</span></div>
+      <div class="freelance-item"><div class="freelance-dot"></div><span>Voice-Controlled Car</span></div>
+      <div class="freelance-item"><div class="freelance-dot"></div><span>Bionic Arm (EMG)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ────────────────────────────────── -->
+<section id="experience" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Work History</p>
+      <h2 class="section-heading">Experience</h2>
+    </div>
+    <div class="experience-timeline reveal" style="transition-delay:0.1s">
+
+      <div class="exp-item cyan">
+        <span class="exp-badge cyan">Industry · Internship</span>
+        <div class="exp-role">Project Development Intern &amp; Drone Developer</div>
+        <div class="exp-company cyan">MDB Electrosoft</div>
+        <div class="exp-period">2024 — Present</div>
+        <div class="exp-desc">Worked across electronics, embedded, and UAV projects. Responsibilities included drone assembly, flight controller configuration and PID tuning, ESC calibration, and real-world flight testing across multirotor and VTOL platforms. Also developed embedded systems and IoT solutions, conducted technical workshops, and contributed to client demonstrations.</div>
+        <div class="exp-highlights">
+          <div class="exp-highlight">Drone assembly &amp; UAV flight testing</div>
+          <div class="exp-highlight">Pixhawk, KK2.1.5 &amp; SpeedyBee FC config</div>
+          <div class="exp-highlight">Embedded &amp; IoT project development</div>
+          <div class="exp-highlight">VTOL, multirotor &amp; RC fixed-wing builds</div>
+          <div class="exp-highlight">Technical workshops &amp; client demos</div>
+          <div class="exp-highlight">PID tuning &amp; sensor calibration</div>
+        </div>
+      </div>
+
+      <div class="exp-item purple">
+        <span class="exp-badge purple">Training</span>
+        <div class="exp-role">Electronics &amp; IoT Trainer</div>
+        <div class="exp-company purple">Atal Tinkering Lab — Government of India</div>
+        <div class="exp-period">2024 — 2026</div>
+        <div class="exp-desc">Conducted hands-on workshops in robotics, embedded systems, IoT, and drone development for school and college students. Designed project-based curriculum using Arduino, ESP32, and Raspberry Pi. Organised RoboRace at Anusandhan TechFest 2025.</div>
+        <div class="exp-highlights">
+          <div class="exp-highlight">200+ students trained</div>
+          <div class="exp-highlight">Curriculum design</div>
+          <div class="exp-highlight">Organised RoboRace 2025</div>
+          <div class="exp-highlight">Project mentorship</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── VIDEOS ────────────────────────────────────── -->
+<section id="videos">
+  <div class="section-inner" style="padding:80px 0">
+    <div class="video-intro reveal">
+      <p class="section-label">In the Field</p>
+      <h2 class="section-heading" style="font-size:clamp(2rem,4vw,3.8rem)">Workshop &amp; Project Reels</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.9rem;margin-top:0.5rem">Live documentation from workshops and project demos — click ▶ to play.</p>
+    </div>
+    <div class="video-reel reveal" style="transition-delay:0.1s">
+
+      <!-- VIDEO 1 ─ Student Day Workshop -->
+      <div class="video-card" id="vc1">
+        <div class="vc-frame" id="frame1">
+          <iframe src="https://www.instagram.com/reel/DRGNjKGk0oI/embed/" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Student Day Workshop"></iframe>
+        </div>
+        <div class="vc-cover" id="cover1" onclick="playCard('cover1','frame1')">
+          <div class="vc-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+        <div class="vc-label">14 Nov Workshop · Mahanagarpalika School</div>
+      </div>
+
+      <!-- VIDEO 2 ─ ATL Workshop -->
+      <div class="video-card" id="vc2">
+        <div class="vc-frame" id="frame2">
+          <iframe src="https://www.instagram.com/reel/DQ6zPdviNux/embed/" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="ATL Workshop"></iframe>
+        </div>
+        <div class="vc-cover" id="cover2" onclick="playCard('cover2','frame2')">
+          <div class="vc-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+        <div class="vc-label">ATL Workshop · ZP School Wadona Ramanath</div>
+      </div>
+
+      <!-- VIDEO 3 ─ Smart Attendance Demo -->
+      <div class="video-card" id="vc3">
+        <div style="position:absolute;inset:0;background:linear-gradient(160deg,#060610 0%,#0c0c1a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center">
+          <div style="width:64px;height:64px;border-radius:16px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);display:flex;align-items:center;justify-content:center;font-size:1.8rem">🤖</div>
+          <div>
+            <div style="font-family:var(--mono);font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(16,185,129,0.6);margin-bottom:6px">Project Demo</div>
+            <div style="font-size:0.88rem;font-weight:700;color:rgba(255,255,255,0.85);line-height:1.4;margin-bottom:6px">Smart Attendance<br>System</div>
+            <div style="font-family:var(--mono);font-size:0.58rem;color:rgba(255,255,255,0.3);line-height:1.7">ESP32-CAM · OpenCV<br>Python · Face Recognition</div>
+          </div>
+          <a href="https://www.linkedin.com/posts/tejas-sonone-patil-a093561a6_python-computervision-ai-ugcPost-7434239937811513344-KWX-/" target="_blank" rel="noopener"
+            style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:50px;font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:rgba(16,185,129,0.85);text-decoration:none">
+            Watch Demo ↗
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTENT CREATOR ───────────────────────────── -->
+<section id="creator">
+  <div class="section-inner" style="padding:80px 0">
+    <div class="creator-header reveal">
+      <p class="section-label" style="color:rgba(255,80,80,0.7)">YouTube</p>
+      <h2 class="creator-heading">Engineering Stories<br><span class="orange">on Camera.</span></h2>
+      <div class="creator-meta">
+        <div class="creator-meta-item"><p>YouTube Channel</p><p>@tejas_sonone</p></div>
+        <div class="creator-meta-item"><p>Content</p><p>Projects · Workshops · Engineering</p></div>
+        <div class="creator-meta-item"><p>Audience</p><p>Engineering Students</p></div>
+      </div>
+      <p class="creator-desc">I document my projects, workshop sessions, and engineering journey on YouTube — from drone builds to college project demos. A practical resource for engineering students navigating embedded systems and UAV development.</p>
+      <a href="https://www.youtube.com/@tejas_sonone" target="_blank" rel="noopener" class="creator-cta">
+        <svg viewBox="0 0 24 17"><path d="M23.498 2.641a3.016 3.016 0 0 0-2.122-2.136C19.505 0 12 0 12 0S4.495 0 2.622.505A3.017 3.017 0 0 0 .502 2.641C0 4.524 0 8.455 0 8.455s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136C4.495 17 12 17 12 17s7.505 0 9.377-.595a3.015 3.015 0 0 0 2.122-2.136C24 12.385 24 8.455 24 8.455s0-3.931-.502-5.814zM9.545 12.023V4.886l6.273 3.568-6.273 3.569z"/></svg>
+        Visit Channel
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WORKSHOPS ─────────────────────────────────── -->
+<section id="workshops">
+  <div class="section-inner" style="padding:80px 0">
+    <div class="reveal">
+      <p class="section-label">Teaching &amp; Training</p>
+      <h2 class="section-heading">Workshops</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.93rem;max-width:540px;margin-top:0.5rem">Hands-on embedded electronics, robotics, and drone workshops conducted at schools and colleges under the Atal Tinkering Lab initiative.</p>
+    </div>
+    <div class="workshops-grid reveal" style="transition-delay:0.1s">
+
+      <!-- WORKSHOP 1 ─ Student Day -->
+      <div class="workshop-card">
+        <div class="workshop-img-box">
+          <img src="workshop1.jpg" alt="Student Day Workshop Mahanagarpalika School" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="wimg-fallback" style="display:none">🏫</div>
+        </div>
+        <div class="workshop-card-body">
+          <div class="workshop-category">Embedded Electronics · ATL</div>
+          <div class="workshop-title">Student Day Workshop — 14 Nov</div>
+          <div class="workshop-desc">Full-day hands-on workshop on embedded electronics and robotics. Students built and programmed their own Arduino projects from scratch.</div>
+          <div class="workshop-meta">
+            <span>📍 Mahanagarpalika School, Amravati</span>
+            <span>50+ Students</span>
+            <span>Arduino · Sensors</span>
+          </div>
+          <div class="workshop-btns">
+            <a href="https://www.instagram.com/reel/DRGNjKGk0oI/" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="10" height="10"><path d="M4 16L16 4M16 4H7M16 4V13"/></svg>
+              Watch Reel
+            </a>
+            <!-- REPLACE certificate1.pdf with your actual certificate file -->
+            <a href="certificate1.pdf" target="_blank" class="btn-cert">
+              <svg viewBox="0 0 24 24" stroke-width="1.8" width="10" height="10"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Certificate
+            </a>
+            <a href="#gallery" class="project-link" style="color:rgba(168,85,247,0.7);border-color:rgba(168,85,247,0.2);background:rgba(168,85,247,0.05)" onclick="filterGallery('workshops',null)">Gallery</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKSHOP 2 ─ ATL ZP School -->
+      <div class="workshop-card">
+        <div class="workshop-img-box">
+          <img src="workshop2.jpeg" alt="ATL Workshop ZP School Wadona Ramanath" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="wimg-fallback" style="display:none">🎓</div>
+        </div>
+        <div class="workshop-card-body">
+          <div class="workshop-category">Robotics · IoT · ATL</div>
+          <div class="workshop-title">ATL Robotics Workshop</div>
+          <div class="workshop-desc">Robotics, IoT, and embedded systems workshop. Students learned circuit assembly, sensor interfacing, and basic drone mechanics hands-on.</div>
+          <div class="workshop-meta">
+            <span>📍 ZP School Wadona Ramanath</span>
+            <span>40+ Students</span>
+            <span>Robotics · ESP32</span>
+          </div>
+          <div class="workshop-btns">
+            <a href="https://www.instagram.com/reel/DQ6zPdviNux/" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="10" height="10"><path d="M4 16L16 4M16 4H7M16 4V13"/></svg>
+              Watch Reel
+            </a>
+            <!-- REPLACE certificate2.pdf with your actual certificate file -->
+            <a href="certificate2.pdf" target="_blank" class="btn-cert">
+              <svg viewBox="0 0 24 24" stroke-width="1.8" width="10" height="10"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Certificate
+            </a>
+            <a href="#gallery" class="project-link" style="color:rgba(168,85,247,0.7);border-color:rgba(168,85,247,0.2);background:rgba(168,85,247,0.05)" onclick="filterGallery('workshops',null)">Gallery</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKSHOP 3 ─ RoboRace -->
+      <div class="workshop-card">
+        <div class="workshop-img-box">
+          <img src="workshop3.jpeg" alt="RoboRace Anusandhan TechFest 2025" loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="wimg-fallback" style="display:none">🤖</div>
+        </div>
+        <div class="workshop-card-body">
+          <div class="workshop-category">Competition · Drone · Robotics</div>
+          <div class="workshop-title">RoboRace — Anusandhan TechFest 2025</div>
+          <div class="workshop-desc">Organised and conducted RoboRace at Anusandhan TechFest 2025. Managed logistics, mentored teams, and judged performances. 200+ students trained across all ATL sessions.</div>
+          <div class="workshop-meta">
+            <span>📍 Anusandhan TechFest 2025</span>
+            <span>200+ Students</span>
+            <span>Robotics · UAV</span>
+          </div>
+          <div class="workshop-btns">
+            <!-- REPLACE certificate3.pdf with your actual certificate file -->
+            <a href="anusandhan.pdf" target="_blank" class="btn-cert">
+              <svg viewBox="0 0 24 24" stroke-width="1.8" width="10" height="10"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Certificate
+            </a>
+            <a href="#gallery" class="project-link" style="color:rgba(168,85,247,0.7);border-color:rgba(168,85,247,0.2);background:rgba(168,85,247,0.05)" onclick="filterGallery('workshops',null)">Gallery</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ───────────────────────────────────── -->
+<!--
+  ════════════════════════════════════════════════════
+  HOW TO ADD GALLERY IMAGES & VIDEOS
+  ════════════════════════════════════════════════════
+  Each gallery item follows this pattern:
+
+  IMAGE:
+  <div class="gallery-item" data-cat="CATEGORY" onclick="openLightbox(this,'img')">
+    <img src="YOUR_IMAGE.jpeg" alt="Description" loading="lazy" onerror="...">
+    <div class="gi-placeholder" style="display:none"><span>EMOJI</span>Label</div>
+    <div class="gi-overlay"><div class="gi-zoom"><svg ...></svg></div></div>
+  </div>
+
+  VIDEO:
+  <div class="gallery-item" data-cat="CATEGORY" onclick="openLightbox(this,'video')">
+    <video src="YOUR_VIDEO.mp4" muted playsinline preload="metadata" loop></video>
+    <div class="gi-video-badge">▶ Video</div>
+    <div class="gi-overlay"><div class="gi-zoom"><svg ...></svg></div></div>
+  </div>
+
+  CATEGORIES: projects | drones | workshops | others
+  ════════════════════════════════════════════════════
+-->
+<section id="gallery">
+  <div class="section-inner" style="padding:80px 0">
+    <div class="reveal">
+      <p class="section-label">Visual Archive</p>
+      <h2 class="section-heading">Gallery</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.93rem;max-width:500px;margin-top:0.5rem">Projects, workshops, drone builds, and field sessions.</p>
+    </div>
+    <div class="gallery-filters reveal" style="transition-delay:0.05s">
+      <button class="gallery-filter active" onclick="filterGallery('all',this)">All</button>
+      <button class="gallery-filter" onclick="filterGallery('projects',this)">Projects</button>
+      <button class="gallery-filter" onclick="filterGallery('drones',this)">Drones</button>
+      <button class="gallery-filter" onclick="filterGallery('workshops',this)">Workshops</button>
+      <button class="gallery-filter" onclick="filterGallery('others',this)">Others</button>
+    </div>
+
+    <div id="gallery-grid" class="reveal" style="transition-delay:0.1s">
+
+      <!-- ══ PROJECTS ══════════════════════════════════════ -->
+      <div class="gallery-category" data-cat-section="projects">
+        <div class="gallery-cat-label">Projects</div>
+        <div class="gallery-grid">
+          <!-- ADD YOUR PROJECT IMAGES BELOW — one line each -->
+          <div class="gallery-item" data-cat="projects" onclick="openLightbox(this,'img')">
+            <img src="smartmeter.jpeg" alt="Smart Energy Meter" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>⚡</span>Smart Meter</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <div class="gallery-item" data-cat="projects" onclick="openLightbox(this,'img')">
+            <img src="Robotcar.jpeg" alt="Smart Attendance System" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>🤖</span>Attendance</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <div class="gallery-item" data-cat="projects" onclick="openLightbox(this,'img')">
+            <img src="property.jpeg" alt="Property Listing Website" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>🏠</span>Property Site</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <!-- ADD MORE: copy a block above and change src, alt, emoji, label -->
+          <!-- VIDEO slot for Projects category -->
+          <div class="gallery-item" data-cat="projects" onclick="openLightbox(this,'video')">
+            <video src="projects_demo.mp4" muted playsinline preload="metadata" loop onerror="this.style.display='none'"></video>
+            <div class="gi-video-badge">▶ Video</div>
+            <div class="gi-placeholder" style="display:none"><span>▶</span>Project Demo</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ DRONES ════════════════════════════════════════ -->
+      <div class="gallery-category" data-cat-section="drones">
+        <div class="gallery-cat-label">Drones</div>
+        <div class="gallery-grid">
+          <!-- ADD YOUR DRONE IMAGES BELOW — one line each -->
+          <div class="gallery-item" data-cat="drones" onclick="openLightbox(this,'img')">
+            <img src="drone.jpeg" alt="KK2.1.5 Quadcopter" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>🛸</span>KK2.1.5 Drone</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <div class="gallery-item" data-cat="drones" onclick="openLightbox(this,'img')">
+            <img src="esp32.jpeg" alt="ESP32 Mini Drone" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>🔬</span>ESP32 Drone</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <div class="gallery-item" data-cat="drones" onclick="openLightbox(this,'img')">
+            <img src="esp32frame.jpeg" alt="ESP32 Drone Frame" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>⚙️</span>ESP32 Frame</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <!-- ADD MORE: copy a block above and change src, alt, emoji, label -->
+          <!-- VIDEO slot for Drones category -->
+          <div class="gallery-item" data-cat="drones" onclick="openLightbox(this,'video')">
+            <video src="esp32demo.mp4" muted playsinline preload="metadata" loop onerror="this.style.display='none'"></video>
+            <div class="gi-video-badge">▶ Video</div>
+            <div class="gi-placeholder" style="display:none"><span>▶</span>Drone Flight</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          
+             <div class="gallery-item" data-cat="drones" onclick="openLightbox(this,'video')">
+            <video src="drone.mp4" muted playsinline preload="metadata" loop onerror="this.style.display='none'"></video>
+            <div class="gi-video-badge">▶ Video</div>
+            <div class="gi-placeholder" style="display:none"><span>▶</span>Drone Flight</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ WORKSHOPS ══════════════════════════════════════ -->
+      <div class="gallery-category" data-cat-section="workshops">
+        <div class="gallery-cat-label">Workshops</div>
+        <div class="gallery-grid">
+          <!-- ADD YOUR WORKSHOP IMAGES BELOW — one line each -->
+          <div class="gallery-item" data-cat="workshops" onclick="openLightbox(this,'img')">
+            <img src="workshop1.jpg" alt="Student Day Workshop" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>🏫</span>Student Day</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <div class="gallery-item" data-cat="workshops" onclick="openLightbox(this,'img')">
+            <img src="workshop2.jpeg" alt="ATL Workshop ZP School" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>🎓</span>ATL Workshop</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <div class="gallery-item" data-cat="workshops" onclick="openLightbox(this,'img')">
+            <img src="workshop3.jpeg" alt="RoboRace TechFest 2025" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>🤖</span>RoboRace 2025</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <!-- ADD MORE: copy a block above and change src, alt, emoji, label -->
+          <!-- VIDEO slot for Workshops category -->
+          <div class="gallery-item" data-cat="workshops" onclick="openLightbox(this,'video')">
+            <video src="espworkshop.mp4" muted playsinline preload="metadata" loop onerror="this.style.display='none'"></video>
+            <div class="gi-video-badge">▶ Video</div>
+            <div class="gi-placeholder" style="display:none"><span>▶</span>Workshop Reel</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ OTHERS ════════════════════════════════════════ -->
+      <div class="gallery-category" data-cat-section="others">
+        <div class="gallery-cat-label">Others</div>
+        <div class="gallery-grid">
+          <!-- ADD YOUR OTHER IMAGES BELOW — one line each -->
+          <div class="gallery-item" data-cat="others" onclick="openLightbox(this,'img')">
+            <img src="helmet.jpeg" alt="Smart Accident Detection Helmet" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="gi-placeholder" style="display:none"><span>⛑️</span>Smart Helmet</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+          <!-- ADD MORE: copy a block above and change src, alt, emoji, label -->
+          <!-- VIDEO slot for Others category -->
+          <div class="gallery-item" data-cat="others" onclick="openLightbox(this,'video')">
+            <video src="voicecar.mp4" muted playsinline preload="metadata" loop onerror="this.style.display='none'"></video>
+            <div class="gi-video-badge">▶ Video</div>
+            <div class="gi-placeholder" style="display:none"><span>▶</span>Demo</div>
+            <div class="gi-overlay"><div class="gi-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /#gallery-grid -->
+  </div>
+</section>
+
+<!-- ─── LIGHTBOX ──────────────────────────────────── -->
+<div id="lightbox" onclick="closeLightboxOutside(event)">
+  <div class="lb-nav" id="lb-prev" onclick="lbNav(-1)"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></div>
+  <img  class="lb-img"   id="lb-img"   src="" alt="" style="display:none">
+  <video class="lb-video" id="lb-video" src="" controls autoplay style="display:none"></video>
+  <div class="lb-nav" id="lb-next" onclick="lbNav(1)"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+  <div class="lb-close" onclick="closeLightbox()"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+  <div class="lb-caption" id="lb-caption"></div>
+</div>
+
+<!-- ─── CONTACT ───────────────────────────────────── -->
+<section id="contact">
+  <div class="section-inner reveal" style="padding:80px 0">
+    <p class="section-label">Open to Opportunities</p>
+    <h2 class="contact-heading">
+      Looking for<br>
+      <span class="g1">Embedded &amp; Drone</span><br>
+      <span class="g2">Opportunities.</span>
+    </h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc">I am a fresh E&amp;TC graduate looking for opportunities in embedded engineering and UAV development. If you are building drone systems, embedded products, or IoT platforms, I would love to connect.</p>
+        <a href="mailto:tejassspatil1@gmail.com" class="contact-email">
+          <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          tejassspatil1@gmail.com
+        </a>
+      </div>
+      <div>
+        <p class="contact-socials-label">Find me on</p>
+        <div class="contact-socials">
+          <a href="https://www.linkedin.com/in/tejas-sonone-patil-a093561a6/" target="_blank" rel="noopener" class="contact-social">LinkedIn<svg viewBox="0 0 20 20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H7M16 4V13"/></svg></a>
+          <a href="https://github.com/itsswagmedia1" target="_blank" rel="noopener" class="contact-social">GitHub<svg viewBox="0 0 20 20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H7M16 4V13"/></svg></a>
+          <a href="https://www.youtube.com/@tejas_sonone" target="_blank" rel="noopener" class="contact-social">YouTube<svg viewBox="0 0 20 20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H7M16 4V13"/></svg></a>
+          <a href="https://www.instagram.com/tejas_sononepatil/" target="_blank" rel="noopener" class="contact-social">Instagram<svg viewBox="0 0 20 20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H7M16 4V13"/></svg></a>
+          <a href="https://x.com/tejas__sonone" target="_blank" rel="noopener" class="contact-social">X / Twitter<svg viewBox="0 0 20 20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H7M16 4V13"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Tejas Sanjay Sonone. <span>E&amp;TC Graduate · Amravati.</span></p>
+  <p>Open to UAV &amp; Embedded Engineering roles. <span>· tejassspatil1@gmail.com</span></p>
+</footer>
+
+<script>
+// ── SCROLL PROGRESS ───────────────────────────────────────
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const s = document.documentElement.scrollTop;
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.transform = 'scaleX(' + (s / h) + ')';
+}, { passive: true });
+
+// ── NAVBAR ────────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── MOBILE MENU ───────────────────────────────────────────
+function openMenu() {
+  document.getElementById('mobile-menu').classList.add('open');
+  document.getElementById('overlay-dim').classList.add('active');
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('overlay-dim').classList.remove('active');
+}
+
+// ── REVEAL ON SCROLL ──────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '-40px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── SMOOTH SCROLL ─────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const t = document.querySelector(link.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// ── VIDEO COVER REVEAL ────────────────────────────────────
+function playCard(coverId, frameId) {
+  const cover = document.getElementById(coverId);
+  const frame = document.getElementById(frameId);
+  if (cover) cover.classList.add('gone');
+  if (frame) frame.classList.add('active');
+}
+
+// ── GALLERY FILTER ────────────────────────────────────────
+function filterGallery(cat, btnEl) {
+  if (btnEl) {
+    document.querySelectorAll('.gallery-filter').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+  // Show/hide category sections
+  document.querySelectorAll('#gallery-grid .gallery-category').forEach(section => {
+    const sectionCat = section.dataset.catSection;
+    section.style.display = (cat === 'all' || sectionCat === cat) ? '' : 'none';
+  });
+  if (!btnEl) {
+    setTimeout(() => document.getElementById('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+}
+
+// ── LIGHTBOX ──────────────────────────────────────────────
+let lbItems = [];
+let lbIdx = 0;
+
+function buildLbItems(activeCat) {
+  const items = [];
+  document.querySelectorAll('#gallery-grid .gallery-category').forEach(section => {
+    if (section.style.display === 'none') return;
+    section.querySelectorAll('.gallery-item').forEach(el => {
+      const type = el.getAttribute('onclick') && el.getAttribute('onclick').includes("'video'") ? 'video' : 'img';
+      const media = type === 'video' ? el.querySelector('video') : el.querySelector('img');
+      if (media && media.src) items.push({ el, type, src: media.src, alt: media.alt || '' });
+    });
+  });
+  lbItems = items;
+}
+
+function openLightbox(el, type) {
+  buildLbItems();
+  lbIdx = lbItems.findIndex(i => i.el === el);
+  if (lbIdx < 0) lbIdx = 0;
+  showLbItem(lbIdx);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLbItem(i) {
+  if (i < 0) i = lbItems.length - 1;
+  if (i >= lbItems.length) i = 0;
+  lbIdx = i;
+  const item = lbItems[i];
+  const img = document.getElementById('lb-img');
+  const vid = document.getElementById('lb-video');
+  const cap = document.getElementById('lb-caption');
+  if (!item) return;
+  if (item.type === 'video') {
+    img.style.display = 'none';
+    vid.style.display = 'block';
+    vid.src = item.src;
+    vid.play();
+  } else {
+    vid.style.display = 'none';
+    vid.pause();
+    img.style.display = 'block';
+    img.src = item.src;
+    img.alt = item.alt;
+  }
+  cap.textContent = item.alt;
+}
+
+function lbNav(dir) { showLbItem(lbIdx + dir); }
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lb-video').pause();
+  document.body.style.overflow = '';
+}
+
+function closeLightboxOutside(e) { if (e.target.id === 'lightbox') closeLightbox(); }
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  else if (e.key === 'ArrowLeft') lbNav(-1);
+  else if (e.key === 'ArrowRight') lbNav(1);
+});
+</script>
+</body>
+</html>
